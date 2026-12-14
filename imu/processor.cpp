@@ -44,7 +44,6 @@ void Processor::Process(const Sample& sample, topic::imu_to::Message& pub)
     pub.roll        = state.roll;
     pub.pitch       = state.pitch;
     pub.yaw         = state.yaw;
-    pub.yaw_total   = state.yaw_sum;
     pub.temperature = sample.temp;
 }
 

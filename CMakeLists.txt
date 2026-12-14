@@ -13,6 +13,7 @@ if(CONFIG_DUST_SVC_IMU)
 endif()
 
 if(CONFIG_DUST_SVC_REMOTE)
+    zephyr_linker_sources(ROM_SECTIONS ../cmd/linker/remote.ld)
     target_sources(app PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/remotes/remote.cpp
     )
