@@ -1,0 +1,13 @@
+# services/Kconfig - 上层成品服务模块（组合底层驱动与算法）
+
+config DUST_SVC_IMU
+    bool "IMU service"
+    default n
+    select DUST_FLT_QUATERNION
+    select DUST_TPC_IMU_TO
+    select DUST_DEV_PWM
+    select DUST_CTL_PID
+    select DUST_CTL_TIMER
+    select DUST_ID_STABILITY
+    help
+        IMU service layer (ImuManager, Heater, attitude EKF and zbus publish).
