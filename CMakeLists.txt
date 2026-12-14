@@ -11,3 +11,12 @@ if(CONFIG_DUST_SVC_IMU)
         ${CMAKE_CURRENT_SOURCE_DIR}/../modules/imu
     )
 endif()
+
+if(CONFIG_DUST_SVC_REMOTE)
+    target_sources(app PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/remotes/remote.cpp
+    )
+    target_include_directories(app PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/remotes
+    )
+endif()

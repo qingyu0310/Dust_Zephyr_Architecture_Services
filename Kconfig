@@ -11,3 +11,11 @@ config DUST_SVC_IMU
     select DUST_ID_STABILITY
     help
         IMU service layer (ImuManager, Heater, attitude EKF and zbus publish).
+
+config DUST_SVC_REMOTE
+    bool "Remote receiver service"
+    default n
+    select DUST_COM_UART_DMA
+    select DUST_TPC_REMOTE_TO
+    help
+        Remote receiver service layer (Remote, protocol probe, default mappers and zbus publish).
