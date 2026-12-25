@@ -38,7 +38,7 @@ TaskResult Remote::Task(void* context)
             if (n == 0) break;
 
             self->ProcessChunk(tmp, n);
-            zbus_chan_pub(&pub_remote_to, &self->pub_, K_MSEC(1));
+            topic::remote_to::Publish(self->pub_);
 
             if (self->hook_ != nullptr) {
                 self->hook_();
@@ -75,7 +75,7 @@ bool Remote::OnRetry(void* context)
     }
 
     self->pub_ = {};
-    zbus_chan_pub(&pub_remote_to, &self->pub_, K_MSEC(1));
+    topic::remote_to::Publish(self->pub_);
 
     return true;
 }
@@ -93,7 +93,7 @@ void Remote::OnExit(void* context)
     auto* self = static_cast<Remote*>(context);
 
     self->pub_ = {};
-    zbus_chan_pub(&pub_remote_to, &self->pub_, K_MSEC(1));
+    topic::remote_to::Publish(self->pub_);
 }
 
 /**
