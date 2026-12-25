@@ -49,6 +49,7 @@ bool Heater::Init(const Config& cfg)
  *
  * @param temperature 当前 IMU 温度 (°C)
  */
+__attribute__((section(".isr")))
 void Heater::Update(float temperature)
 {
     if (!initialized_) return;
